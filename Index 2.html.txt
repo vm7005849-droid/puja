@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shri Satyanarayan Puja</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+  background:#000;
+  overflow:hidden;
+}
+.slider{
+  height:100vh;
+  width:100%;
+  overflow-y:scroll;
+  scroll-snap-type:y mandatory;
+}
+section{
+  height:100vh;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px;
+}
+
+/* SLIDES */
+.slide1{background:radial-gradient(circle at top,#2c1a5e,#090014);color:#ffd166;}
+.slide2{background:linear-gradient(to bottom,#0c3b2e,#000);color:#fff;}
+.slide3{background:radial-gradient(circle,#111,#000);color:#fff;}
+
+/* OM */
+.om{
+  font-size:95px;
+  animation:glow 3s infinite;
+}
+@keyframes glow{
+  0%{text-shadow:0 0 5px gold;}
+  50%{text-shadow:0 0 40px gold;}
+  100%{text-shadow:0 0 5px gold;}
+}
+
+/* DIYA */
+.diya{
+  font-size:60px;
+  animation:flicker 1.5s infinite alternate;
+}
+@keyframes flicker{
+  from{opacity:.7;transform:translateY(0);}
+  to{opacity:1;transform:translateY(-12px);}
+}
+
+/* GOD IMAGE */
+.god{
+  width:260px;
+  border-radius:20px;
+  box-shadow:0 0 60px rgba(255,215,0,.8);
+  animation:float 3s infinite alternate;
+}
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-20px);}
+}
+
+/* TEXT */
+p{
+  max-width:650px;
+  font-size:18px;
+  line-height:1.8;
+  margin-top:15px;
+}
+
+/* FLOWERS */
+.flower{
+  position:fixed;
+  top:-10%;
+  pointer-events:none;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔔 Temple Bell -->
+<audio autoplay loop>
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-temple-bell-588.mp3">
+</audio>
+
+<!-- 🌼 Flowers -->
+<script>
+for(let i=0;i<30;i++){
+ const f=document.createElement("div");
+ f.className="flower";
+ f.innerHTML="🌼";
+ f.style.left=Math.random()*100+"vw";
+ f.style.fontSize=15+Math.random()*20+"px";
+ f.style.animationDuration=6+Math.random()*6+"s";
+ document.body.appendChild(f);
+}
+</script>
+
+<div class="slider" id="slider">
+
+<!-- SLIDE 1 -->
+<section class="slide1">
+  <div class="diya">🪔 🪔 🪔</div>
+  <div class="om">🕉️</div>
+  <h1>श्री सत्यनारायण भगवान की पूजा</h1>
+
+  <!-- ✏️ TUMHARI WISHES -->
+  <p contenteditable="true">
+    आज आपके घर श्री सत्यनारायण भगवान की<br>
+    पावन पूजा संपन्न हो रही है 🙏<br>
+    इस शुभ अवसर पर आपको और आपके परिवार को<br>
+    हमारी ओर से हार्दिक शुभकामनाएँ 🌸
+  </p>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide2">
+  <h2>🙏 श्री नारायण भगवान 🙏</h2>
+  <img class="god" src="https://i.imgur.com/3ZQ3Z9k.jpg">
+
+  <!-- ✏️ TUMHARI WISHES -->
+  <p contenteditable="true">
+    भगवान श्री सत्यनारायण जी<br>
+    आप सभी पर अपनी कृपा बनाए रखें ✨<br>
+    सुख, शांति और समृद्धि से<br>
+    आपका जीवन भर दें 🙏
+  </p>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide3">
+  <h2>❤️ एक विनम्र प्रार्थना ❤️</h2>
+
+  <!-- ✏️ TUMHARI WISHES -->
+  <p contenteditable="true">
+    इस पवित्र अवसर का<br>
+    साक्षी बनने का सौभाग्य मिला 🙏<br>
+    जय श्री सत्यनारायण 🕉️
+  </p>
+
+  <div class="diya">🪔</div>
+</section>
+
+</div>
+
+<!-- AUTO SLIDE SCRIPT -->
+<script>
+const slider=document.getElementById("slider");
+let slide=0;
+setInterval(()=>{
+  slide++;
+  if(slide>2) slide=0;
+  slider.scrollTo({
+    top:slide*window.innerHeight,
+    behavior:"smooth"
+  });
+},6000); // 6 seconds per slide
+</script>
+
+</body>
+</html>
